@@ -1,0 +1,29 @@
+{
+  "name": "redis_roadmap",
+  "version": "1.0.0",
+  "description": "This is a course made for people diving into Dev-Ops and Redis.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pascalion-EX/REDIS_Roadmap.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Pascalion-EX/REDIS_Roadmap/issues"
+  },
+  "homepage": "https://github.com/Pascalion-EX/REDIS_Roadmap#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6",
+    "redis": "^6.4.0"
+  }
+}

@@ -1,0 +1,17 @@
+import mongoose from "mongoose";
+import 'dotenv/config';
+
+export async function connectMongo(){
+    await mongoose.connect(process.env.MONGODB_URI,{
+        serverSelectionTimeoutMS: 5000
+    });
+    console.log('MongoDB CONNECTEEED!');
+}
+
+mongoose.connect.on('error', (err)=>{
+    console.error("MONGODB FAILED TO CONNECT: ", err.message);
+});
+
+mongoose.connect.on('disconnected', ()=>{
+    console.log("MONGO IS DEAD");
+});
