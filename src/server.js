@@ -65,5 +65,43 @@ app.get('/health/redis', async (req,res) =>{
         });
     }
 });
-
+app.post('/visits', async (req,res) =>{
+    try {
+        const visits = await redis.incr('website:visits');
+        res.json({
+            visits:visits
+        });
+    } catch (error) {
+        res.status(503).json({
+            success: false,
+            message: "Redis Visiting counter failed"
+        });
+    }
+});
+app.get('/visits', async (req,res)=>{
+    try {
+        const visitors = await redis.get('website:visits');
+        res.json({
+            visitors:visitors
+        });
+    } catch (error) {
+        res.status(503).json({
+            success: false,
+            message: "REDIS VISITOR COUNTER IS DEAD"
+        });
+    }
+});
+app.post('/test/expiration', async (req,res) => {
+    try {
+       const course =  await redis.set('course','temp',{EX:30});
+        res.json({
+            course:course
+        });
+    } catch (error) {
+        res.status(503).json({
+            success:false,
+            message: "TEMP failed"
+        });
+    }
+});
 startServer();
