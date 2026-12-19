@@ -29,4 +29,41 @@ async function startServer() {
     }
 }
 
+app.get('/test/redis', async (req, res) =>{
+    try {
+        await redis.set(
+            'course:message',
+            'Hello from Redis'
+        );
+        const value = await redis.get(
+            'course:message'
+        );
+        res.json({
+            success: true,
+            value: value
+        });
+    } catch (error) {
+        res.status(503).json({
+            success: false,
+            message: 'Redis operation failed'
+        });
+    }
+});
+
+app.get('/health/redis', async (req,res) =>{
+    try {
+        const result = await redis.ping();
+        res.json({
+            Service: "redis",
+            status: "healthy",
+            response: result
+        });
+    } catch (error) {
+        res.status(503).json({
+            success: false,
+            message: "REDIS HEALTH CHECK FAILED!"
+        });
+    }
+});
+
 startServer();

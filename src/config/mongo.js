@@ -8,10 +8,10 @@ export async function connectMongo(){
     console.log('MongoDB CONNECTEEED!');
 }
 
-mongoose.connect.on('error', (err)=>{
+mongoose.connection.on('error', (err)=>{
     console.error("MONGODB FAILED TO CONNECT: ", err.message);
 });
 
-mongoose.connect.on('disconnected', ()=>{
+mongoose.connection.on('disconnected', ()=>{
     console.log("MONGO IS DEAD");
 });
