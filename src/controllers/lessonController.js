@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import Lesson from "../models/lessonModel.js";
+import { readLessonCache, recordLessonMiss, invalidateLessonCache } from "../cache/lessonCache.js";
 
 function lessonFields(body) {
     const fields = {};
@@ -22,11 +23,24 @@ export async function getAllLessons(req, res) {
 }
 
 export async function getLessonById(req, res) {
-    const lesson = await Lesson.findById(req.params.id);
+    const { id } = req.params;
+    if (!mongoose.isObjectIdOrHexString(id)) {
+        return res.status(400).json({ success: false, message: "Invalid lesson ID" });
+    }
+
+    const cache = await readLessonCache(id);
+    if (cache?.lesson) {
+        return res.set("X-Cache", "HIT").json({ success: true, lesson: cache.lesson });
+    }
+
+    const lesson = await Lesson.findById(id);
     if (!lesson) {
         return res.status(404).json({ success: false, message: "Lesson not found" });
     }
-    res.json({ success: true, lesson });
+    if (cache) {
+        await recordLessonMiss(lesson, cache.revision);
+    }
+    res.set("X-Cache", cache ? "MISS" : "BYPASS").json({ success: true, lesson });
 }
 
 export async function updateLesson(req, res) {
@@ -43,6 +57,7 @@ export async function updateLesson(req, res) {
     if (!lesson) {
         return res.status(404).json({ success: false, message: "Lesson not found" });
     }
+    await invalidateLessonCache(lesson._id);
     res.json({ success: true, lesson });
 }
 
@@ -51,6 +66,7 @@ export async function deleteLesson(req, res) {
     if (!lesson) {
         return res.status(404).json({ success: false, message: "Lesson not found" });
     }
+    await invalidateLessonCache(lesson._id);
     res.json({ success: true, message: "Lesson deleted" });
 }
 

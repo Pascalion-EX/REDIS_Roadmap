@@ -4,7 +4,7 @@
   "description": "This is a course made for people diving into Dev-Ops and Redis.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "dev": "node --watch src/server.js",
     "start": "node src/server.js"
   },
